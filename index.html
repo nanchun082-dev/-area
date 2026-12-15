@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小五數學｜面積重點複習與互動測驗</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #10b981;
+      --green-soft: #ecfdf5;
+      --red: #e11d48;
+      --red-soft: #fff1f2;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 18px 14px 48px;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .title-main {
+      margin: 0;
+      font-size: clamp(20px, 3.2vw, 26px);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .stat-box strong {
+      color: var(--blue);
+      font-size: 16px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      transition: all 0.18s ease;
+    }
+
+    .mode-tab:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .mode-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .fox-banner {
+      background: var(--amber-soft);
+      border: 2px dashed #fbbf24;
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .fox-avatar {
+      font-size: 40px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #fde68a;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .fox-title {
+      font-weight: 800;
+      font-size: 16px;
+      color: #b45309;
+    }
+
+    .fox-msg {
+      margin: 2px 0 0;
+      font-size: 14.5px;
+      color: #334155;
+    }
+
+    .sec-title {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .sec-desc {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .f-box {
+      border-radius: 16px;
+      padding: 16px;
+      border: 1.5px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .f-box.para {
+      background: #f0f7ff;
+      border-color: #bfdbfe;
+    }
+
+    .f-box.tri {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .f-box.trap {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+    }
+
+    .f-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .f-diagram-box {
+      background: #fff;
+      border: 1px dashed rgba(15, 23, 42, 0.14);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 112px;
+    }
+
+    .f-formula {
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-weight: 800;
+      text-align: center;
+      font-size: 14.5px;
+      color: #0f172a;
+    }
+
+    .f-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .shape-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      align-items: center;
+    }
+
+    .svg-frame {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 195px;
+    }
+
+    .slider-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slider-col label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .sim-result {
+      background: var(--green-soft);
+      border: 1.5px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .sim-big {
+      font-size: 22px;
+      font-weight: 900;
+      color: #047857;
+    }
+
+    .sim-sub {
+      font-size: 13.5px;
+      color: #065f46;
+      margin-top: 2px;
+    }
+
+    .trap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .trap-box {
+      background: var(--red-soft);
+      border: 1px solid #fecdd3;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    .trap-box:nth-child(3) {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    .trap-box:nth-child(4) {
+      background: var(--amber-soft);
+      border-color: #fde68a;
+    }
+
+    .trap-box strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .method-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    .method-box strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .check-panel {
+      background: var(--blue-soft);
+      border: 1.5px solid #93c5fd;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .check-panel h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: #1e40af;
+    }
+
+    .check-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .check-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .go-quiz-bar {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .btn-primary-lg {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 22px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary-lg:hover {
+      background: var(--blue-hover);
+    }
+
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #334155;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--blue);
+      transition: width 0.25s ease;
+    }
+
+    .q-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #334155;
+    }
+
+    .q-dot.current {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .q-dot.done-ok {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .q-dot.done-bad {
+      background: #ffe4e6;
+      border-color: #f43f5e;
+      color: #9f1239;
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag-topic {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .tag-hard {
+      background: #fff7ed;
+      color: #ea580c;
+      border: 1px solid #fed7aa;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .tag-qnum {
+      margin-left: auto;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .q-text {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .q-body-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .q-fig-box {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      background: #f8fafc;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 195px;
+    }
+
+    .input-title {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .num-input-wrap {
+      display: flex;
+      align-items: stretch;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+
+    .num-input-wrap:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .num-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .unit-badge {
+      background: #f1f5f9;
+      border-left: 1px solid #cbd5e1;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .act-btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .act-submit {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .act-submit:hover {
+      background: var(--blue-hover);
+    }
+
+    .act-hint {
+      background: var(--amber-soft);
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .act-clear {
+      background: #f8fafc;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+
+    .act-reset {
+      background: #fff;
+      color: #b45309;
+      border-color: #fcd34d;
+      margin-left: auto;
+    }
+
+    .fb-box {
+      display: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      margin-bottom: 14px;
+    }
+
+    .fb-box.show {
+      display: block;
+    }
+
+    .fb-box.ok {
+      background: var(--green-soft);
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .fb-box.bad {
+      background: var(--red-soft);
+      border: 1px solid #fda4af;
+      color: #9f1239;
+    }
+
+    .fb-box.hint {
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: #fff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.next-btn {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 頂部標題與分數 -->
+    <header class="header-card">
+      <div>
+        <h1 class="title-main">📐 小五數學｜面積重點複習與互動測驗</h1>
+        <p class="title-sub">點選下方頁籤切換「重點複習」與「互動測驗」（共 13 題，含複合圖形面積練習）</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">得分：<strong id="scoreDisplay">0</strong> 分</div>
+        <div class="stat-box">已答：<strong id="answeredDisplay">0</strong> / 13</div>
+      </div>
+    </header>
+
+    <!-- 雙介面切換頁籤 -->
+    <nav class="mode-switch" aria-label="介面切換">
+      <button class="mode-tab active" id="tabReview" onclick="switchMode('review')">
+        📘 重點複習
+      </button>
+      <button class="mode-tab" id="tabQuiz" onclick="switchMode('quiz')">
+        📐 互動測驗
+      </button>
+    </nav>
+
+    <!-- 介面 1：重點複習 -->
+    <section class="view-panel active" id="panelReview">
+      <div class="card">
+        <div class="fox-banner">
+          <div class="fox-avatar">🦊📐</div>
+          <div>
+            <div class="fox-title">面積小狐狸重點複習站</div>
+            <p class="fox-msg">先看公式圖示與滑桿，記住互相垂直的「底」與「高」以及「÷ 2」，再點上方「互動測驗」作答！</p>
+          </div>
+        </div>
+
+        <h2 class="sec-title">1️⃣ 核心面積公式與圖示整理</h2>
+        <p class="sec-desc">看圖找垂直記號（直角標記），再套用對應公式；逆算求邊長時記得逆向還原。</p>
+
+        <div class="formula-grid">
+          <div class="f-box para">
+            <div class="f-head"><span>平行四邊形</span><span>▱</span></div>
+            <div class="f-diagram-box">
+              <svg width="190" height="104" viewBox="0 0 190 104">
+                <polygon points="36,20 144,20 124,82 16,82" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" />
+                <line x1="88" y1="20" x2="88" y2="82" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="3,2" />
+                <polyline points="82,82 82,76 88,76" fill="none" stroke="#ea580c" stroke-width="1.5" />
+                <text x="93" y="55" fill="#c2410c" font-size="11.5" font-weight="800">高</text>
+                <text x="70" y="97" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="800">底</text>
+              </svg>
+            </div>
+            <div class="f-formula">面積 ＝ 底 × 高</div>
+            <ul class="f-list">
+              <li>高 ＝ 面積 ÷ 底</li>
+              <li>底 ＝ 面積 ÷ 高</li>
+              <li>⚠️ 斜邊不算高。</li>
+            </ul>
+          </div>
+
+          <div class="f-box tri">
+            <div class="f-head"><span>三角形</span><span>🔺</span></div>
+            <div class="f-diagram-box">
+              <svg width="190" height="104" viewBox="0 0 190 104">
+                <polygon points="32,82 158,82 96,20" fill="#d1fae5" stroke="#059669" stroke-width="2.2" />
+                <line x1="96" y1="20" x2="96" y2="82" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="3,2" />
+                <polyline points="90,82 90,76 96,76" fill="none" stroke="#ea580c" stroke-width="1.5" />
+                <text x="101" y="56" fill="#c2410c" font-size="11.5" font-weight="800">高</text>
+                <text x="95" y="97" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="800">底</text>
+              </svg>
+            </div>
+            <div class="f-formula">面積 ＝ 底 × 高 ÷ 2</div>
+            <ul class="f-list">
+              <li>高 ＝ 面積 × 2 ÷ 底</li>
+              <li>底 ＝ 面積 × 2 ÷ 高</li>
+              <li>✨ 別忘了最後 ÷ 2。</li>
+            </ul>
+          </div>
+
+          <div class="f-box trap">
+            <div class="f-head"><span>梯形</span><span>🪜</span></div>
+            <div class="f-diagram-box">
+              <svg width="190" height="104" viewBox="0 0 190 104">
+                <polygon points="58,24 128,24 156,82 32,82" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.2" />
+                <line x1="96" y1="24" x2="96" y2="82" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="3,2" />
+                <polyline points="90,82 90,76 96,76" fill="none" stroke="#ea580c" stroke-width="1.5" />
+                <text x="93" y="16" text-anchor="middle" fill="#5b21b6" font-size="11" font-weight="800">上底</text>
+                <text x="101" y="56" fill="#c2410c" font-size="11.5" font-weight="800">高</text>
+                <text x="94" y="97" text-anchor="middle" fill="#5b21b6" font-size="11.5" font-weight="800">下底</text>
+              </svg>
+            </div>
+            <div class="f-formula">（上底＋下底）× 高 ÷ 2</div>
+            <ul class="f-list">
+              <li>高 ＝ 面積 × 2 ÷（上底＋下底）</li>
+              <li>兩底和 ＝ 面積 × 2 ÷ 高</li>
+              <li>✨ 先算兩底和再乘高。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">🎛️ 底與高互動滑桿</h2>
+        <p class="sec-desc">切換圖形並拉動滑桿，觀察底、高與面積算式的變化。</p>
+
+        <div class="shape-pills">
+          <button class="pill-btn active" onclick="setSimShape('para', this)">▱ 平行四邊形</button>
+          <button class="pill-btn" onclick="setSimShape('tri', this)">🔺 三角形</button>
+          <button class="pill-btn" onclick="setSimShape('trap', this)">🪜 梯形（上底 6）</button>
+        </div>
+
+        <div class="sim-layout">
+          <div class="svg-frame">
+            <svg id="simSvg" width="240" height="165" viewBox="0 0 240 165"></svg>
+          </div>
+          <div class="slider-col">
+            <div>
+              <label for="simBase"><span>📏 底邊長</span><span id="simBaseVal">12 cm</span></label>
+              <input id="simBase" type="range" min="4" max="20" value="12" oninput="drawSim()" />
+            </div>
+            <div>
+              <label for="simHeight"><span>📐 垂直高</span><span id="simHeightVal">8 cm</span></label>
+              <input id="simHeight" type="range" min="4" max="16" value="8" oninput="drawSim()" />
+            </div>
+            <div class="sim-result">
+              <div class="sim-big" id="simAreaVal">96 cm²</div>
+              <div class="sim-sub" id="simFormulaVal">12 × 8 = 96</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">2️⃣ 易錯陷阱、複合圖形技巧與 3 秒檢查</h2>
+        <div class="trap-grid">
+          <div class="trap-box">
+            <strong>🎯 高在圖形外部</strong>
+            底邊只算原本圖形的實線長度，高在延長線上也要互相垂直。
+          </div>
+          <div class="trap-box">
+            <strong>🪤 斜邊干擾項</strong>
+            斜邊不是垂直高，除非算周長，否則不拿來算面積。
+          </div>
+          <div class="trap-box">
+            <strong>👯 同底等高面積相等</strong>
+            底相同、高也相同時，即使形狀不同，面積依然相等。
+          </div>
+          <div class="trap-box">
+            <strong>🚀 高倍數變化</strong>
+            底固定時，高變成幾倍，面積就跟著變成幾倍。
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-box">
+            <strong>✂️ 切割法</strong>
+            畫輔助線切成熟悉的圖形，分別算面積再相加。
+          </div>
+          <div class="method-box">
+            <strong>🧱➖ 扣除法</strong>
+            先算外部大面積，再減去挖空或道路面積。
+          </div>
+          <div class="method-box">
+            <strong>↔️🌿 走道平移拼湊法</strong>
+            草地往中間靠攏，直接扣掉路寬後一次計算。
+          </div>
+        </div>
+
+        <div class="check-panel">
+          <h3>✅ 考前 3 秒檢查清單</h3>
+          <label class="check-line"><input type="checkbox" /> 單位是否一致（例如公分與公尺要先換算）？</label>
+          <label class="check-line"><input type="checkbox" /> 面積單位是不是「平方公分／平方公尺」，邊長是不是「公分／公尺」？</label>
+          <label class="check-line"><input type="checkbox" /> 三角形與梯形有沒有漏掉「÷ 2」？</label>
+        </div>
+
+        <div class="go-quiz-bar">
+          <button class="btn-primary-lg" onclick="switchMode('quiz')">前往「互動測驗」（13 題）→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 介面 2：互動測驗 -->
+    <section class="view-panel" id="panelQuiz">
+      <div class="card">
+        <div class="prog-top">
+          <span id="progText">測驗進度：第 1 題 / 共 13 題</span>
+          <span id="progPct">0%</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" id="progFill"></div>
+        </div>
+        <div class="q-selector" id="qSelector"></div>
+      </div>
+
+      <div class="card">
+        <div class="q-badges">
+          <span class="tag-topic" id="qTopic"></span>
+          <span class="tag-hard" id="qHard">🔥 複合圖形挑戰</span>
+          <span class="tag-qnum" id="qNumLabel"></span>
+        </div>
+
+        <p class="q-text" id="qPrompt"></p>
+
+        <div class="q-body-grid">
+          <div class="q-fig-box">
+            <svg id="qSvg" width="250" height="175" viewBox="0 0 250 175"></svg>
+          </div>
+
+          <div>
+            <label class="input-title" for="qInput">請輸入你的計算答案：</label>
+            <div class="num-input-wrap">
+              <input
+                id="qInput"
+                class="num-input"
+                type="number"
+                step="any"
+                placeholder="輸入數字"
+                onkeydown="if(event.key==='Enter') checkAnswer()"
+              />
+              <span class="unit-badge" id="qUnit">平方公尺</span>
+            </div>
+
+            <div class="btn-group">
+              <button class="act-btn act-submit" onclick="checkAnswer()">✅ 送出批改</button>
+              <button class="act-btn act-hint" onclick="toggleHint()">💡 視覺提示</button>
+              <button class="act-btn act-clear" onclick="clearCurrent()">清除</button>
+              <button class="act-btn act-reset" onclick="resetAllQuiz()">🔄 重新測驗</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fb-box" id="fbBox"></div>
+
+        <div class="nav-bar">
+          <button class="nav-btn" id="prevQBtn" onclick="moveQ(-1)">← 上一題</button>
+          <button class="nav-btn next-btn" id="nextQBtn" onclick="moveQ(1)">下一題 →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        num: 1,
+        topic: "平行四邊形面積",
+        hard: false,
+        prompt: "一塊平行四邊形看板，底邊長 18 公分、對應高 12 公分，面積是多少平方公分？",
+        unit: "平方公分",
+        answer: 216,
+        points: 100 / 13,
+        hint: "平行四邊形面積 ＝ 底 × 高，不需要除以 2。",
+        explain: "18 × 12 ＝ 216（平方公分）。",
+        fig: "para",
+        figLabel: "平行四邊形：底 18 cm・高 12 cm"
+      },
+      {
+        num: 2,
+        topic: "三角形面積",
+        hard: false,
+        prompt: "一個三角形的底是 24 公分、高是 11 公分，它的面積是多少平方公分？",
+        unit: "平方公分",
+        answer: 132,
+        points: 100 / 13,
+        hint: "三角形面積 ＝ 底 × 高 ÷ 2，最後要除以 2。",
+        explain: "24 × 11 ÷ 2 ＝ 132（平方公分）。",
+        fig: "tri",
+        figLabel: "三角形：底 24 cm・高 11 cm"
+      },
+      {
+        num: 3,
+        topic: "梯形面積",
+        hard: false,
+        prompt: "一個梯形的上底 9 公分、下底 15 公分、高 10 公分，面積是多少平方公分？",
+        unit: "平方公分",
+        answer: 120,
+        points: 100 / 13,
+        hint: "梯形面積 ＝（上底＋下底）× 高 ÷ 2。",
+        explain: "（9＋15）× 10 ÷ 2 ＝ 24 × 10 ÷ 2 ＝ 120（平方公分）。",
+        fig: "trap",
+        figLabel: "梯形：上底 9・下底 15・高 10"
+      },
+      {
+        num: 4,
+        topic: "長方形與單位換算",
+        hard: false,
+        prompt: "長方形菜園長 15 公尺、寬 400 公分，它的面積是多少平方公尺？",
+        unit: "平方公尺",
+        answer: 60,
+        points: 100 / 13,
+        hint: "先統一單位：400 公分 ＝ 4 公尺，再算長 × 寬。",
+        explain: "400 公分 ＝ 4 公尺，15 × 4 ＝ 60（平方公尺）。",
+        fig: "rect",
+        figLabel: "長方形：長 15 m・寬 400 cm (4 m)"
+      },
+      {
+        num: 5,
+        topic: "三角形逆算求高",
+        hard: false,
+        prompt: "三角形面積是 96 平方公分，底是 16 公分，它的高是多少公分？",
+        unit: "公分",
+        answer: 12,
+        points: 100 / 13,
+        hint: "三角形逆算要先「× 2」：高 ＝ 面積 × 2 ÷ 底。",
+        explain: "96 × 2 ÷ 16 ＝ 192 ÷ 16 ＝ 12（公分）。",
+        fig: "tri",
+        figLabel: "逆算高：面積 96 cm²・底 16 cm"
+      },
+      {
+        num: 6,
+        topic: "十字步道平移扣除",
+        hard: true,
+        prompt: "長 26 公尺、寬 17 公尺的長方形公園，中間開闢一條寬 2 公尺的十字步道（縱橫各 1 條），剩下草地面積是多少平方公尺？",
+        unit: "平方公尺",
+        answer: 360,
+        points: 100 / 13,
+        hint: "草地平移後長變 26 － 2 ＝ 24 公尺，寬變 17 － 2 ＝ 15 公尺。",
+        explain: "（26－2）×（17－2）＝ 24 × 15 ＝ 360（平方公尺）。",
+        fig: "cross",
+        figLabel: "十字步道：長 26 m・寬 17 m・路寬 2 m"
+      },
+      {
+        num: 7,
+        topic: "雙走道平行四邊形平移",
+        hard: true,
+        prompt: "一塊平行四邊形草地，底邊長 30 公尺、垂直高 18 公尺。草地中開闢一條寬 3 公尺的直向走道，以及另一條平行側邊、底寬 2 公尺的斜向走道。請問剩下草地的面積是多少平方公尺？",
+        unit: "平方公尺",
+        answer: 450,
+        points: 100 / 13,
+        hint: "草地往中間靠攏合併，剩下總底 ＝ 30 － 3 － 2 ＝ 25 公尺，再乘垂直高 18 公尺。",
+        explain: "（30－3－2）× 18 ＝ 25 × 18 ＝ 450（平方公尺）。",
+        fig: "dualPath",
+        figLabel: "雙走道平行四邊形：總底 30 m・高 18 m"
+      },
+      {
+        num: 8,
+        topic: "五上期末考・L型複合圖形",
+        hard: true,
+        prompt: "L 型建物平面總長 20 公尺、總寬 14 公尺，右上角缺口長 8 公尺、寬 6 公尺。請問這個複合圖形的面積是多少平方公尺？",
+        unit: "平方公尺",
+        answer: 232,
+        points: 100 / 13,
+        hint: "可用扣除法：外圍大長方形減去右上角缺口。",
+        explain: "20 × 14 － 8 × 6 ＝ 280 － 48 ＝ 232（平方公尺）。",
+        fig: "lShape",
+        figLabel: "L型複合圖形：20×14 扣掉 8×6"
+      },
+      {
+        num: 9,
+        topic: "五邊形收納側板（切割相加）",
+        hard: true,
+        prompt: "一個不規則五邊形木板，底部為長 30 公分、高 16 公分的長方形，上方接出一個右側垂直高 16 公分（總高 32 公分）、頂邊長 15 公分的梯形結構（如五邊形側板造型）。請問這個五邊形木板的面積是多少平方公分？",
+        unit: "平方公分",
+        answer: 840,
+        points: 100 / 13,
+        hint: "可切割成下方長方形與上方梯形（梯形高為 32 － 16 ＝ 16 公分）後相加。",
+        explain: "30 × 16 ＋（15＋30）×（32－16）÷ 2 ＝ 480 ＋ 360 ＝ 840（平方公分）。",
+        fig: "penta",
+        figLabel: "五邊形側板：長方形 ＋ 梯形"
+      },
+      {
+        num: 10,
+        topic: "貓咪造型面板（多塊切割相加）",
+        hard: true,
+        prompt: "一個貓咪造型面板由底部的長方形（長 12 公分、高 6 公分）與上方兩個相同的三角形耳朵組成，每個三角形的底是 4 公分、高是 2 公分。請問這個貓咪造型面板的面積是多少平方公分？",
+        unit: "平方公分",
+        answer: 80,
+        points: 100 / 13,
+        hint: "先算 1 個三角形耳朵面積（4 × 2 ÷ 2），乘以 2 再加上長方形面積（12 × 6）。",
+        explain: "（4 × 2 ÷ 2）× 2 ＋ 12 × 6 ＝ 8 ＋ 72 ＝ 80（平方公分）。",
+        fig: "catFace",
+        figLabel: "貓咪面板：2 三角形 ＋ 1 長方形"
+      },
+      {
+        num: 11,
+        topic: "鏤空梯形側板（扣除或平移）",
+        hard: true,
+        prompt: "一塊梯形側板的上底是 15 公分、下底是 30 公分、高是 24 公分，中間有一條平行四邊形鏤空縫隙貫穿上下（高為 24 公分，底寬 5 公分）。請問剩下實體部分的面積是多少平方公分？",
+        unit: "平方公分",
+        answer: 420,
+        points: 100 / 13,
+        hint: "可將左右兩側往中間平移拼成梯形（上底 15－5＝10，下底 30－5＝25，高 24），或用梯形減平行四邊形。",
+        explain: "（15＋30）× 24 ÷ 2 － 5 × 24 ＝ 540 － 120 ＝ 420（平方公分）。",
+        fig: "trapCut",
+        figLabel: "鏤空梯形：梯形扣掉平行四邊形"
+      },
+      {
+        num: 12,
+        topic: "雙向交叉道路草地",
+        hard: true,
+        prompt: "在一塊長 18 公尺、寬 12 公尺的長方形土地上，開闢了兩條互相交叉的道路，一條寬 2 公尺、另一條寬 3 公尺，其餘部分種草。請問草地的面積是多少平方公尺？",
+        unit: "平方公尺",
+        answer: 150,
+        points: 100 / 13,
+        hint: "草地往中間平移合併後，長為 18 － 3 ＝ 15 公尺，寬為 12 － 2 ＝ 10 公尺。",
+        explain: "（18－3）×（12－2）＝ 15 × 10 ＝ 150（平方公尺）。",
+        fig: "cross",
+        figLabel: "雙向交叉道路：長 18 m・寬 12 m"
+      },
+      {
+        num: 13,
+        topic: "階梯式組合圖形",
+        hard: true,
+        prompt: "一個由兩個長方形組成的階梯形花圃，左邊大長方形長 20 公尺、寬 10 公尺，右邊突出的小長方形長 8 公尺、寬 6 公尺。請問這個花圃的總面積是多少平方公尺？",
+        unit: "平方公尺",
+        answer: 248,
+        points: 100 / 13,
+        hint: "將兩個長方形各自面積算出來再相加：20 × 10 ＋ 8 × 6。",
+        explain: "20 × 10 ＋ 8 × 6 ＝ 200 ＋ 48 ＝ 248（平方公尺）。",
+        fig: "stepRect",
+        figLabel: "階梯形花圃：20×10 ＋ 8×6"
+      }
+    ];
+
+    let simShape = "para";
+    let qIndex = 0;
+    const answers = QUESTIONS.map(() => ({ done: false, ok: false, raw: "" }));
+
+    function switchMode(mode) {
+      const isReview = mode === "review";
+      document.getElementById("tabReview").classList.toggle("active", isReview);
+      document.getElementById("tabQuiz").classList.toggle("active", !isReview);
+      document.getElementById("panelReview").classList.toggle("active", isReview);
+      document.getElementById("panelQuiz").classList.toggle("active", !isReview);
+      if (!isReview) {
+        renderQuestion();
+      }
+    }
+
+    function setSimShape(shape, btn) {
+      simShape = shape;
+      document.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      drawSim();
+    }
+
+    function drawSim() {
+      const b = Number(document.getElementById("simBase").value);
+      const h = Number(document.getElementById("simHeight").value);
+      document.getElementById("simBaseVal").textContent = `${b} cm`;
+      document.getElementById("simHeightVal").textContent = `${h} cm`;
+
+      const bPx = 60 + ((b - 4) / 16) * 105;
+      const hPx = 32 + ((h - 4) / 12) * 72;
+      const by = 138;
+      const ty = by - hPx;
+      const sx = 36;
+      const shift = 22;
+
+      let area = 0;
+      let eq = "";
+      let svg = "";
+
+      if (simShape === "para") {
+        area = b * h;
+        eq = `${b} × ${h} = ${area} cm²`;
+        svg = `
+          <polygon points="${sx},${by} ${sx + bPx},${by} ${sx + bPx + shift},${ty} ${sx + shift},${ty}" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <line x1="${sx + shift + 18}" y1="${ty}" x2="${sx + shift + 18}" y2="${by}" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="3,2" />
+          <text x="${sx + bPx / 2}" y="${by + 16}" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">底 ${b} cm</text>
+        `;
+      } else if (simShape === "tri") {
+        area = (b * h) / 2;
+        const fmt = Number.isInteger(area) ? area : area.toFixed(1);
+        eq = `${b} × ${h} ÷ 2 = ${fmt} cm²`;
+        const ax = sx + bPx * 0.6;
+        svg = `
+          <polygon points="${sx},${by} ${sx + bPx},${by} ${ax},${ty}" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+          <line x1="${ax}" y1="${ty}" x2="${ax}" y2="${by}" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="3,2" />
+          <text x="${sx + bPx / 2}" y="${by + 16}" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="700">底 ${b} cm</text>
+        `;
+      } else {
+        const topW = 38;
+        area = ((6 + b) * h) / 2;
+        const fmt = Number.isInteger(area) ? area : area.toFixed(1);
+        eq = `（6＋${b}）× ${h} ÷ 2 = ${fmt} cm²`;
+        const tx = sx + Math.max(10, (bPx - topW) / 2);
+        svg = `
+          <polygon points="${sx},${by} ${sx + bPx},${by} ${tx + topW},${ty} ${tx},${ty}" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+          <line x1="${tx + topW - 10}" y1="${ty}" x2="${tx + topW - 10}" y2="${by}" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="3,2" />
+          <text x="${sx + bPx / 2}" y="${by + 16}" text-anchor="middle" fill="#5b21b6" font-size="11.5" font-weight="700">下底 ${b} cm</text>
+        `;
+      }
+
+      document.getElementById("simSvg").innerHTML = svg;
+      const out = Number.isInteger(area) ? area : area.toFixed(1);
+      document.getElementById("simAreaVal").textContent = `${out} cm²`;
+      document.getElementById("simFormulaVal").textContent = eq;
+    }
+
+    function drawQuestionFig(q) {
+      const svg = document.getElementById("qSvg");
+      let body = "";
+      if (q.fig === "lShape") {
+        body = `
+          <polygon points="36,34 150,34 150,76 214,76 214,132 36,132" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" />
+          <rect x="150" y="34" width="64" height="42" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,2" />
+        `;
+      } else if (q.fig === "penta") {
+        body = `
+          <polygon points="48,74 126,34 202,74 202,134 48,134" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" />
+          <line x1="48" y1="74" x2="202" y2="74" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,2" />
+        `;
+      } else if (q.fig === "catFace") {
+        body = `
+          <polygon points="56,74 74,38 96,74" fill="#fde68a" stroke="#d97706" stroke-width="2" />
+          <polygon points="154,74 176,38 194,74" fill="#fde68a" stroke="#d97706" stroke-width="2" />
+          <rect x="52" y="74" width="146" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+        `;
+      } else if (q.fig === "trapCut") {
+        body = `
+          <polygon points="64,42 174,42 212,132 38,132" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+          <polygon points="116,42 132,42 140,132 124,132" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2" />
+        `;
+      } else if (q.fig === "stepRect") {
+        body = `
+          <rect x="34" y="42" width="126" height="90" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+          <rect x="160" y="76" width="56" height="56" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+        `;
+      } else if (q.fig === "dualPath") {
+        body = `
+          <polygon points="28,46 92,46 68,128 4,128" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+          <polygon points="92,46 110,46 86,128 68,128" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4" />
+          <polygon points="110,46 158,46 134,128 86,128" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+          <polygon points="158,46 174,46 150,128 134,128" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4" />
+          <polygon points="174,46 226,46 202,128 150,128" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+          <line x1="234" y1="46" x2="234" y2="128" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="3,2" />
+        `;
+      } else if (q.fig === "tri") {
+        body = `
+          <polygon points="42,130 202,130 126,42" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+          <line x1="126" y1="42" x2="126" y2="130" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,3" />
+        `;
+      } else if (q.fig === "trap") {
+        body = `
+          <polygon points="68,46 172,46 208,130 40,130" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+          <line x1="122" y1="46" x2="122" y2="130" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,3" />
+        `;
+      } else if (q.fig === "cross") {
+        body = `
+          <rect x="40" y="38" width="170" height="94" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+          <rect x="115" y="38" width="20" height="94" fill="#cbd5e1" />
+          <rect x="40" y="75" width="170" height="20" fill="#cbd5e1" />
+        `;
+      } else if (q.fig === "rect") {
+        body = `
+          <rect x="42" y="44" width="166" height="84" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+        `;
+      } else {
+        body = `
+          <polygon points="52,46 204,46 180,130 28,130" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+          <line x1="104" y1="46" x2="104" y2="130" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="4,3" />
+        `;
+      }
+
+      svg.innerHTML = `
+        ${body}
+        <text x="125" y="156" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">${q.figLabel}</text>
+      `;
+    }
+
+    function renderSelector() {
+      const wrap = document.getElementById("qSelector");
+      wrap.innerHTML = "";
+      QUESTIONS.forEach((q, i) => {
+        const btn = document.createElement("button");
+        btn.className = "q-dot";
+        if (i === qIndex) btn.classList.add("current");
+        if (answers[i].done) btn.classList.add(answers[i].ok ? "done-ok" : "done-bad");
+        btn.textContent = q.num;
+        btn.onclick = () => {
+          answers[qIndex].raw = document.getElementById("qInput").value;
+          qIndex = i;
+          renderQuestion();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[qIndex];
+      const st = answers[qIndex];
+
+      document.getElementById("qTopic").textContent = q.topic;
+      document.getElementById("qHard").style.display = q.hard ? "inline-flex" : "none";
+      document.getElementById("qNumLabel").textContent = `第 ${q.num} 題`;
+      document.getElementById("qPrompt").textContent = q.prompt;
+      document.getElementById("qUnit").textContent = q.unit;
+      document.getElementById("qInput").value = st.raw;
+
+      drawQuestionFig(q);
+
+      const fb = document.getElementById("fbBox");
+      fb.className = "fb-box";
+      fb.textContent = "";
+      if (st.done) {
+        fb.classList.add("show", st.ok ? "ok" : "bad");
+        fb.innerHTML = st.ok
+          ? `<strong>✅ 答對了！</strong>${q.explain}`
+          : `<strong>❌ 再試試看！</strong>正確答案是 <strong>${q.answer} ${q.unit}</strong>。解析：${q.explain}`;
+      }
+
+      const doneCnt = answers.filter((a) => a.done).length;
+      const okCnt = answers.filter((a) => a.ok).length;
+      const score = Math.round(answers.reduce((sum, a, i) => sum + (a.ok ? QUESTIONS[i].points : 0), 0));
+
+      document.getElementById("scoreDisplay").textContent = score;
+      document.getElementById("answeredDisplay").textContent = doneCnt;
+      document.getElementById("progText").textContent = `測驗進度：第 ${q.num} 題 / 共 ${QUESTIONS.length} 題`;
+      const pct = Math.round((okCnt / QUESTIONS.length) * 100);
+      document.getElementById("progPct").textContent = `${pct}%`;
+      document.getElementById("progFill").style.width = `${pct}%`;
+
+      document.getElementById("prevQBtn").disabled = qIndex === 0;
+      document.getElementById("nextQBtn").disabled = qIndex === QUESTIONS.length - 1;
+      renderSelector();
+    }
+
+    function checkAnswer() {
+      const raw = document.getElementById("qInput").value.trim();
+      const fb = document.getElementById("fbBox");
+      if (raw === "") {
+        fb.className = "fb-box show hint";
+        fb.textContent = "請先輸入數字再送出批改喔！";
+        return;
+      }
+
+      const q = QUESTIONS[qIndex];
+      const st = answers[qIndex];
+      st.raw = raw;
+      st.done = true;
+      st.ok = Math.abs(Number(raw) - q.answer) < 1e-6;
+      renderQuestion();
+    }
+
+    function toggleHint() {
+      const q = QUESTIONS[qIndex];
+      const fb = document.getElementById("fbBox");
+      fb.className = "fb-box show hint";
+      fb.innerHTML = `<strong>💡 視覺提示：</strong>${q.hint}`;
+    }
+
+    function clearCurrent() {
+      document.getElementById("qInput").value = "";
+      answers[qIndex].raw = "";
+      answers[qIndex].done = false;
+      answers[qIndex].ok = false;
+      renderQuestion();
+    }
+
+    function resetAllQuiz() {
+      for (let i = 0; i < answers.length; i++) {
+        answers[i] = { done: false, ok: false, raw: "" };
+      }
+      qIndex = 0;
+      renderQuestion();
+    }
+
+    function moveQ(delta) {
+      const next = qIndex + delta;
+      if (next >= 0 && next < QUESTIONS.length) {
+        answers[qIndex].raw = document.getElementById("qInput").value;
+        qIndex = next;
+        renderQuestion();
+      }
+    }
+
+    drawSim();
+    renderQuestion();
+  </script>
+</body>
+</html>
